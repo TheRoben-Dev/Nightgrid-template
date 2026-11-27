@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>nightgrid</AssemblyName>
+    <!-- Windows file names ignore case: nightgrid.exe would clash with the app's Nightgrid.exe. -->
+    <AssemblyName Condition="$(RuntimeIdentifier.StartsWith('win'))">nightgrid-cli</AssemblyName>
+    <RootNamespace>Nightgrid.Cli</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nightgrid.Core\Nightgrid.Core.csproj" />
+    <ProjectReference Include="..\Nightgrid.Host\Nightgrid.Host.csproj" />
+  </ItemGroup>
+</Project>
